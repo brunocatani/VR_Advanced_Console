@@ -26,7 +26,9 @@ namespace advanced_console::panel
 
         std::atomic_bool s_open{ false };
         std::atomic_bool s_closedByPlayer{ false };
-        std::atomic<float> s_size{ panels::kDefaultSize };
+        // The player's width, kept while the game runs; 0 until the panel was first shown, so it first
+        // opens at the opening pose's width.
+        std::atomic<float> s_size{ 0.0f };
         std::atomic_bool s_keyboardHeld{ false };
         std::atomic_bool s_windowFocused{ false };
         std::atomic_uint32_t s_selectedReference{ 0 };
@@ -212,7 +214,9 @@ namespace advanced_console::panel
         if (isOpen()) {
             return true;
         }
-        pose.physicalWidth = s_size.load(std::memory_order_acquire);
+        if (const float size = s_size.load(std::memory_order_acquire); size > 0.0f) {
+            pose.physicalWidth = size;
+        }
         pose.physicalHeight = pose.physicalWidth * panels::kMainHeight / panels::kMainWidth;
         if (!panels::open(pose)) {
             return false;
