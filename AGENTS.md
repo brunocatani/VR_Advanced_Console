@@ -1,12 +1,12 @@
 # AGENTS.md — VR Advanced Console
 
-VR Advanced Console shows the game console's output on an RPS UI panel, runs commands and has the player's own shortcut buttons. It opens from a Quick Launch button of Mods Config FO4 VR.
+VR Advanced Console shows the game console's output on an RPS UI panel, runs commands and has the player's own shortcut buttons. It opens from a Quick Launch button of Mods Config FO4 VR, or the Open button of its own page there (`data/mod/ModsConfigFO4/Config/VR_Advanced_Console/spec.json`, deployed with the DLL); both run the client function `open`.
 
 ## Layout
 
 - `src/game/`: the console's output capture, running commands, the selected reference and the shortcuts file (`ConsoleService`, `ConsoleShortcuts`). It draws nothing and includes no UI code, so another UI can be put over it.
 - `src/panel/`: the panel. `ConsolePanel` and `ConsoleView` draw and collect what was typed and clicked; `Panels` registers with RPS UI Framework; `OnScreenKeyboard` and `TextLine` are the keyboard and the command line; `Style` is the RPS UI theme.
-- `src/Host.*`: opening and closing, from RPS UI's input callback. `src/ModsConfig.*`: the Quick Launch button.
+- `src/Host.*`: opening and closing, from RPS UI's input callback. `src/ModsConfig.*`: the Quick Launch entry and its function `open`.
 - `preview/`: `AdvancedConsolePreview.exe`, the panel on the desktop; `--capture <folder>` saves it as PNG.
 - `external/ModsConfigFO4/`: Mods Config FO4 VR's client header, copied as is and never edited (`ORIGIN.txt`).
 - `tests/`: targeted tests.

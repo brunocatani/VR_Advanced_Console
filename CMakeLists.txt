@@ -73,7 +73,7 @@ foreach(subject ConsoleShortcuts TextLine)
   add_test(NAME AdvancedConsole.${subject} COMMAND ${subject}Tests)
 endforeach()
 
-option(POST_BUILD_COPY_PLUGIN "Deploy only this DLL and PDB" OFF)
+option(POST_BUILD_COPY_PLUGIN "Deploy this DLL, its PDB and data/mod" OFF)
 set(COPY_PLUGIN_BASE_PATH "" CACHE PATH "MO2 mod root for this plugin")
 if(POST_BUILD_COPY_PLUGIN)
   if(COPY_PLUGIN_BASE_PATH STREQUAL "")
@@ -83,6 +83,8 @@ if(POST_BUILD_COPY_PLUGIN)
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${COPY_PLUGIN_BASE_PATH}/F4SE/Plugins"
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:VR_Advanced_Console>" "${COPY_PLUGIN_BASE_PATH}/F4SE/Plugins/"
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_PDB_FILE:VR_Advanced_Console>" "${COPY_PLUGIN_BASE_PATH}/F4SE/Plugins/"
+    # data/mod: the mod's page in Mods Config FO4 VR.
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${PROJECT_SOURCE_DIR}/data/mod" "${COPY_PLUGIN_BASE_PATH}"
     COMMENT "Deploying VR_Advanced_Console DLL and PDB")
 endif()
 

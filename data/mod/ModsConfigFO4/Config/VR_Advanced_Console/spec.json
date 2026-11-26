@@ -1,0 +1,27 @@
+{
+  "minSchemaVersion": 1,
+  "modName": "VR_Advanced_Console",
+  "displayName": "VR Advanced Console",
+  "help": "Run console commands, read the console's output and use your own shortcut buttons.",
+  "category": "Utilities",
+  "specVersion": 1,
+  "f4sePluginRequirements": [
+    "VR_Advanced_Console"
+  ],
+  "content": [
+    {
+      "type": "text",
+      "text": "Run console commands, read the console's output and use your own shortcut buttons."
+    },
+    {
+      "type": "button",
+      "text": "VR Advanced Console",
+      "help": "Opens VR Advanced Console's panel and sets this menu aside until you close it.",
+      "buttonText": "Open",
+      "action": {
+        "type": "CallNativeFunction",
+        "function": "open"
+      }
+    }
+  ]
+}

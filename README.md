@@ -16,7 +16,7 @@ Fallout 4 VR, F4SEVR, [RPS UI Framework](https://github.com/brunocatani/RPS_UI_F
 
 ## Using it
 
-Open Mods Config FO4 VR and press **Open** beside **VR Advanced Console** in the Quick Launch section of its front page. Mods Config steps aside while the panel is open and comes back once you close it. A grip tap closes the panel. While it is open your keyboard types into the command line and the game gets no keys from it; the game window must have focus on your PC. Commands cannot contain `%`.
+Open Mods Config FO4 VR and press **Open** beside **VR Advanced Console** in the Quick Launch section of its front page, or on VR Advanced Console's page in its list of mods. Mods Config steps aside while the panel is open and comes back once you close it. A grip tap closes the panel. While it is open your keyboard types into the command line and the game gets no keys from it; the game window must have focus on your PC. Commands cannot contain `%`.
 
 ## Shortcut buttons
 
