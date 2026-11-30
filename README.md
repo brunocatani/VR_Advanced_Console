@@ -2,6 +2,8 @@
 
 VR Advanced Console is a Fallout 4 VR mod that puts the game's console on a panel in the world: its output, a command line with an on-screen keyboard, and your own shortcut buttons.
 
+It began as the Console of RobCo PALM's menu and is now an independent mod. It no longer needs RobCo PALM: it opens from Mods Config FO4 VR.
+
 ## Features
 
 - Everything the console prints, also while the game's own console has never been opened.
