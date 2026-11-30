@@ -243,6 +243,14 @@ namespace advanced_console::panel
 
     bool isOpen() noexcept { return s_open.load(std::memory_order_acquire); }
 
+    void closeByPlayer() noexcept
+    {
+        if (isOpen()) {
+            close();
+            s_closedByPlayer.store(true, std::memory_order_release);
+        }
+    }
+
     bool takeClosedByPlayer() noexcept { return s_closedByPlayer.exchange(false, std::memory_order_acq_rel); }
 
     void service(std::span<const KeyEvent> keys, bool keyboardHeld, bool windowFocused)

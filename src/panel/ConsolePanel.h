@@ -26,6 +26,8 @@ namespace advanced_console::panel
     [[nodiscard]] bool open(rpsui::api::framework::PanelPose pose);
     void close() noexcept;
     [[nodiscard]] bool isOpen() noexcept;
+    // Game thread: closes the panel as the player's close does, so Mods Config's menu comes back.
+    void closeByPlayer() noexcept;
     // True once after the player closed the panel.
     [[nodiscard]] bool takeClosedByPlayer() noexcept;
     // Game thread, once per input frame: the keyboard panel, the physical keyboard's input, the
